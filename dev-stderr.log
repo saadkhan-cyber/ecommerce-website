@@ -1,0 +1,382 @@
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HomePageContent>
+      <div className="flex flex-col">
+        <HeroSection>
+        <FeaturesBar>
+        <CategoriesSection>
+        <FlashSaleSection>
+          <section className="relative o...">
+            <div>
+            <div>
+            <div className="container ...">
+              <div>
+              <div className="grid grid-...">
+                <ProductCard product={{id:"1",name:"C...", ...}}>
+                  <Card className="group over...">
+                    <div data-slot="card" data-size="default" className={"group/ca..."}>
+                      <LinkComponent href="/products/1">
+                        <a ref={function} onClick={function onClick} onMouseEnter={function onMouseEnter} ...>
+                          <div className="relative a...">
+                            <img>
+                            <Badge>
+                            <Button variant="secondary" size="icon" className="absolute t..." onClick={function onClick}>
+                              <Button data-slot="button" className={"group/bu..."} onClick={function onClick}>
+                                <button
+                                  type="button"
+                                  onClick={function}
+                                  onMouseDown={function}
+                                  onKeyDown={function}
+                                  onKeyUp={function}
+                                  onPointerDown={function}
+                                  tabIndex={0}
+                                  disabled={false}
+                                  data-slot="button"
+                                  ref={function}
++                                 className={"group/button inline-flex shrink-0 items-center justify-center border bo..."}
+-                                 className={"group/button inline-flex shrink-0 items-center justify-center border bo..."}
+                                >
+                                  <Heart className="h-4 w-4 fi...">
+                                    <svg
+                                      ref={null}
+                                      xmlns="http://www.w3.org/2000/svg"
+                                      width={24}
+                                      height={24}
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      strokeWidth={2}
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
++                                     className="lucide lucide-heart h-4 w-4 fill-red-500"
+-                                     className="lucide lucide-heart h-4 w-4"
+                                      aria-hidden="true"
+                                    >
+                      ...
+                ...
+              ...
+        <FeaturedProductsSection>
+          <section className="bg-muted/30">
+            <div className="container ...">
+              <div>
+              <div className="grid grid-...">
+                <ProductCard product={{id:"1",name:"C...", ...}}>
+                  <Card className="group over...">
+                    <div data-slot="card" data-size="default" className={"group/ca..."}>
+                      <LinkComponent href="/products/1">
+                        <a ref={function} onClick={function onClick} onMouseEnter={function onMouseEnter} ...>
+                          <div className="relative a...">
+                            <img>
+                            <Badge>
+                            <Button variant="secondary" size="icon" className="absolute t..." onClick={function onClick}>
+                              <Button data-slot="button" className={"group/bu..."} onClick={function onClick}>
+                                <button
+                                  type="button"
+                                  onClick={function}
+                                  onMouseDown={function}
+                                  onKeyDown={function}
+                                  onKeyUp={function}
+                                  onPointerDown={function}
+                                  tabIndex={0}
+                                  disabled={false}
+                                  data-slot="button"
+                                  ref={function}
++                                 className={"group/button inline-flex shrink-0 items-center justify-center border bo..."}
+-                                 className={"group/button inline-flex shrink-0 items-center justify-center border bo..."}
+                                >
+                                  <Heart className="h-4 w-4 fi...">
+                                    <svg
+                                      ref={null}
+                                      xmlns="http://www.w3.org/2000/svg"
+                                      width={24}
+                                      height={24}
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      strokeWidth={2}
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
++                                     className="lucide lucide-heart h-4 w-4 fill-red-500"
+-                                     className="lucide lucide-heart h-4 w-4"
+                                      aria-hidden="true"
+                                    >
+                      ...
+                ...
+        ...
+ 
+[Server HMR] Update failed, full reload needed: SyntaxError: Identifier 'className' has already been declared
+    at eval (<anonymous>)
+[browser] ./src/components/admin/product-form.tsx:97:10
+Error: Unterminated regexp literal
+   95 |               : "Create a new product. It will appear on the storefront immediately."}
+   96 |           </DialogDescription>
+>  97 |         </DialogHeader>
+      |          ^^^^^^^^^^^^^^
+   98 |
+   99 |         <div className="grid gap-4">
+  100 |           <div className="grid gap-4 sm:grid-cols-2">
+
+Parsing ecmascript source code failed
+
+Import traces:
+  Client Component Browser:
+    ./src/components/admin/product-form.tsx [Client Component Browser]
+    ./src/components/admin/products-panel.tsx [Client Component Browser]
+    ./src/components/admin/admin-shell.tsx [Client Component Browser]
+    ./src/components/admin/admin-shell.tsx [Server Component]
+    ./src/app/admin/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/components/admin/product-form.tsx [Client Component SSR]
+    ./src/components/admin/products-panel.tsx [Client Component SSR]
+    ./src/components/admin/admin-shell.tsx [Client Component SSR]
+    ./src/components/admin/admin-shell.tsx [Server Component]
+    ./src/app/admin/page.tsx [Server Component] 
+[browser] ./src/components/admin/confirm-button.tsx:23:11
+Error: the name `className` is defined multiple times
+  21 |   ...props
+  22 | }: ConfirmButtonProps) {
+> 23 |   const { className, ...rest } = props;
+     |           ^^^^^^^^^
+  24 |   const [armed, setArmed] = useState(false);
+  25 |   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/components/admin/confirm-button.tsx [Client Component Browser]
+    ./src/components/admin/admin-shell.tsx [Client Component Browser]
+    ./src/components/admin/admin-shell.tsx [Server Component]
+    ./src/app/admin/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/components/admin/confirm-button.tsx [Client Component SSR]
+    ./src/components/admin/admin-shell.tsx [Client Component SSR]
+    ./src/components/admin/admin-shell.tsx [Server Component]
+    ./src/app/admin/page.tsx [Server Component] 
+[browser] ./src/components/admin/confirm-button.tsx:23:11
+Error: the name `className` is defined multiple times
+  21 |   ...props
+  22 | }: ConfirmButtonProps) {
+> 23 |   const { className, ...rest } = props;
+     |           ^^^^^^^^^
+  24 |   const [armed, setArmed] = useState(false);
+  25 |   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/components/admin/confirm-button.tsx [Client Component Browser]
+    ./src/components/admin/admin-shell.tsx [Client Component Browser]
+    ./src/components/admin/admin-shell.tsx [Server Component]
+    ./src/app/admin/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/components/admin/confirm-button.tsx [Client Component SSR]
+    ./src/components/admin/admin-shell.tsx [Client Component SSR]
+    ./src/components/admin/admin-shell.tsx [Server Component]
+    ./src/app/admin/page.tsx [Server Component] 
+[browser] ./src/components/admin/confirm-button.tsx:23:11
+Error: the name `className` is defined multiple times
+  21 |   ...props
+  22 | }: ConfirmButtonProps) {
+> 23 |   const { className, ...rest } = props;
+     |           ^^^^^^^^^
+  24 |   const [armed, setArmed] = useState(false);
+  25 |   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/components/admin/confirm-button.tsx [Client Component Browser]
+    ./src/components/admin/admin-shell.tsx [Client Component Browser]
+    ./src/components/admin/admin-shell.tsx [Server Component]
+    ./src/app/admin/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/components/admin/confirm-button.tsx [Client Component SSR]
+    ./src/components/admin/admin-shell.tsx [Client Component SSR]
+    ./src/components/admin/admin-shell.tsx [Server Component]
+    ./src/app/admin/page.tsx [Server Component] 
+[browser] ReferenceError: rest is not defined
+    at ConfirmButton (src/components/admin/confirm-button.tsx:49:11)
+    at Set.forEach (<anonymous>)
+  47 |       variant="destructive"
+  48 |       onClick={handleClick}
+> 49 |       {...props}
+     |           ^
+  50 |       className={cn(armed && "animate-pulse", className)}
+  51 |     >
+  52 |       {armed ? confirmLabel : children} (src/app/error.tsx:14:13)
+[browser] ReferenceError: rest is not defined
+    at ConfirmButton (src/components/admin/confirm-button.tsx:49:11)
+    at Set.forEach (<anonymous>)
+  47 |       variant="destructive"
+  48 |       onClick={handleClick}
+> 49 |       {...props}
+     |           ^
+  50 |       className={cn(armed && "animate-pulse", className)}
+  51 |     >
+  52 |       {armed ? confirmLabel : children} (src/app/error.tsx:14:13)
+[browser] Image with src "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+[browser] ReferenceError: categories is not defined
+    at CategoriesSection (src/app/page.tsx:220:42)
+  218 |         </div>
+  219 |         <ButtonLink variant="ghost" href="/products" className="hidden sm:inline-flex">
+> 220 |           View All <ArrowRight className="ml-2 h-4 w-4" />
+      |                                          ^
+  221 |         </ButtonLink>
+  222 |       </div>
+  223 |       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6"> (src/app/error.tsx:14:13)
+[browser] ReferenceError: categories is not defined
+    at CategoriesSection (src/app/page.tsx:220:42)
+  218 |         </div>
+  219 |         <ButtonLink variant="ghost" href="/products" className="hidden sm:inline-flex">
+> 220 |           View All <ArrowRight className="ml-2 h-4 w-4" />
+      |                                          ^
+  221 |         </ButtonLink>
+  222 |       </div>
+  223 |       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6"> (src/app/error.tsx:14:13)
+[browser] ReferenceError: getDiscountedProducts is not defined
+    at FlashSaleSection (src/app/page.tsx:282:41)
+  280 |         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+  281 |           {featured.map((product) => (
+> 282 |             <ProductCard key={product.id} product={product} />
+      |                                         ^
+  283 |           ))}
+  284 |         </div>
+  285 |       </div> (src/app/error.tsx:14:13)
+[browser] ReferenceError: getDiscountedProducts is not defined
+    at FlashSaleSection (src/app/page.tsx:290:10)
+  288 | }
+  289 |
+> 290 | function FlashSaleSection() {
+      |          ^
+  291 |   const deals = useCatalogStore((s) => s.products).filter(
+  292 |     (p) => p.originalPrice !== undefined
+  293 |   ); (src/app/error.tsx:14:13)
+[browser] ReferenceError: products is not defined
+    at BestSellersSection (src/app/page.tsx:342:10)
+  340 | }
+  341 |
+> 342 | function BestSellersSection() {
+      |          ^
+  343 |   const bestSellers = [...useCatalogStore((s) => s.products)]
+  344 |     .sort((a, b) => b.reviewCount - a.reviewCount)
+  345 |     .slice(0, 4); (src/app/error.tsx:14:13)
+[browser] ./src/components/admin/product-form.tsx:97:10
+Error: Unterminated regexp literal
+   95 |               : "Create a new product. It will appear on the storefront immediately."}
+   96 |           </DialogDescription>
+>  97 |         </DialogHeader>
+      |          ^^^^^^^^^^^^^^
+   98 |
+   99 |         <div className="grid gap-4">
+  100 |           <div className="grid gap-4 sm:grid-cols-2">
+
+Parsing ecmascript source code failed
+
+Import traces:
+  Client Component Browser:
+    ./src/components/admin/product-form.tsx [Client Component Browser]
+    ./src/components/admin/products-panel.tsx [Client Component Browser]
+    ./src/components/admin/admin-shell.tsx [Client Component Browser]
+    ./src/components/admin/admin-shell.tsx [Server Component]
+    ./src/app/admin/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/components/admin/product-form.tsx [Client Component SSR]
+    ./src/components/admin/products-panel.tsx [Client Component SSR]
+    ./src/components/admin/admin-shell.tsx [Client Component SSR]
+    ./src/components/admin/admin-shell.tsx [Server Component]
+    ./src/app/admin/page.tsx [Server Component] 
+[browser] ./src/components/admin/confirm-button.tsx:23:11
+Error: the name `className` is defined multiple times
+  21 |   ...props
+  22 | }: ConfirmButtonProps) {
+> 23 |   const { className, ...rest } = props;
+     |           ^^^^^^^^^
+  24 |   const [armed, setArmed] = useState(false);
+  25 |   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/components/admin/confirm-button.tsx [Client Component Browser]
+    ./src/components/admin/admin-shell.tsx [Client Component Browser]
+    ./src/components/admin/admin-shell.tsx [Server Component]
+    ./src/app/admin/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/components/admin/confirm-button.tsx [Client Component SSR]
+    ./src/components/admin/admin-shell.tsx [Client Component SSR]
+    ./src/components/admin/admin-shell.tsx [Server Component]
+    ./src/app/admin/page.tsx [Server Component] 
+[browser] ./src/components/admin/confirm-button.tsx:23:11
+Error: the name `className` is defined multiple times
+  21 |   ...props
+  22 | }: ConfirmButtonProps) {
+> 23 |   const { className, ...rest } = props;
+     |           ^^^^^^^^^
+  24 |   const [armed, setArmed] = useState(false);
+  25 |   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/components/admin/confirm-button.tsx [Client Component Browser]
+    ./src/components/admin/admin-shell.tsx [Client Component Browser]
+    ./src/components/admin/admin-shell.tsx [Server Component]
+    ./src/app/admin/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/components/admin/confirm-button.tsx [Client Component SSR]
+    ./src/components/admin/admin-shell.tsx [Client Component SSR]
+    ./src/components/admin/admin-shell.tsx [Server Component]
+    ./src/app/admin/page.tsx [Server Component] 
+[browser] ./src/components/admin/confirm-button.tsx:23:11
+Error: the name `className` is defined multiple times
+  21 |   ...props
+  22 | }: ConfirmButtonProps) {
+> 23 |   const { className, ...rest } = props;
+     |           ^^^^^^^^^
+  24 |   const [armed, setArmed] = useState(false);
+  25 |   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  26 |
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/components/admin/confirm-button.tsx [Client Component Browser]
+    ./src/components/admin/admin-shell.tsx [Client Component Browser]
+    ./src/components/admin/admin-shell.tsx [Server Component]
+    ./src/app/admin/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/components/admin/confirm-button.tsx [Client Component SSR]
+    ./src/components/admin/admin-shell.tsx [Client Component SSR]
+    ./src/components/admin/admin-shell.tsx [Server Component]
+    ./src/app/admin/page.tsx [Server Component] 
