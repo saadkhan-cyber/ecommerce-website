@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Suspense } from "react";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   Truck,
@@ -12,7 +13,6 @@ import {
   Sparkles,
   Star,
   Zap,
-  TrendingUp,
   CheckCircle2,
   Package,
   CreditCard,
@@ -59,120 +59,110 @@ const trustBadges = [
 
 function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-background via-background to-primary/5">
-      {/* Background decoration */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-primary/5 blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-primary/5 blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-primary/[0.02] blur-3xl" />
+    <section className="relative overflow-hidden min-h-[calc(100vh-96px)] flex items-center justify-center">
+      {/* Full-width background image */}
+      <div className="absolute inset-0">
+        <Image
+          src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1920"
+          alt="Premium shopping experience"
+          fill
+          className="object-cover"
+          priority
+          sizes="100vw"
+        />
+        {/* Dark overlay with blur for text readability */}
+        <div className="absolute inset-0 bg-black/55 backdrop-blur-[2px]" />
+        {/* Subtle gradient overlay for depth */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30" />
       </div>
 
-      <div className="container relative mx-auto px-4 py-16 sm:py-20 md:py-28 lg:py-36">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left content */}
-          <div className="space-y-8 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
-              <Sparkles className="h-3.5 w-3.5" />
-              New Collection 2025
+      {/* Content centered over background */}
+      <div className="container relative z-10 mx-auto px-4 py-16 sm:py-20 md:py-24">
+        <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur-md px-4 py-1.5 text-sm font-medium text-white border border-white/20 mb-8"
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            New Collection 2025
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-balance leading-[1.1] text-white drop-shadow-lg"
+          >
+            Shop the{" "}
+            <span className="relative inline-block">
+              <span className="relative z-10 text-primary">Future</span>
+              <span className="absolute bottom-1 left-0 right-0 h-3 bg-primary/30 -rotate-1" />
+            </span>{" "}
+            of Style
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="text-lg sm:text-xl text-white/80 max-w-xl mx-auto mt-6 text-balance leading-relaxed drop-shadow-md"
+          >
+            Discover curated collections of premium products. From cutting-edge
+            electronics to timeless fashion, find everything you need.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+            className="flex flex-col sm:flex-row gap-4 mt-10"
+          >
+            <ButtonLink size="lg" href="/products" className="h-13 px-8 text-base rounded-xl shadow-lg">
+              Shop Now
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </ButtonLink>
+            <ButtonLink
+              size="lg"
+              variant="outline"
+              href="/products?category=clothing"
+              className="h-13 px-8 text-base rounded-xl bg-white/10 backdrop-blur-md border-white/25 text-white hover:bg-white/20 shadow-lg"
+            >
+              Browse Collections
+            </ButtonLink>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.5 }}
+            className="flex items-center gap-8 mt-12 pt-6 border-t border-white/15"
+          >
+            <div className="flex -space-x-3">
+              {[1, 2, 3, 4, 5].map((i) => (
+                <div
+                  key={i}
+                  className="h-10 w-10 rounded-full border-2 border-white/30 bg-white/20 backdrop-blur-sm flex items-center justify-center text-xs font-medium text-white"
+                >
+                  {String.fromCharCode(64 + i)}
+                </div>
+              ))}
             </div>
-
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-balance leading-[1.1]">
-              Shop the{" "}
-              <span className="relative inline-block">
-                <span className="relative z-10 text-primary">Future</span>
-                <span className="absolute bottom-1 left-0 right-0 h-3 bg-primary/20 -rotate-1" />
-              </span>{" "}
-              of Style
-            </h1>
-
-            <p className="text-lg sm:text-xl text-muted-foreground max-w-lg mx-auto lg:mx-0 text-balance leading-relaxed">
-              Discover curated collections of premium products. From cutting-edge
-              electronics to timeless fashion, find everything you need.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <ButtonLink size="lg" href="/products" className="h-13 px-8 text-base rounded-xl">
-                Shop Now
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </ButtonLink>
-              <ButtonLink
-                size="lg"
-                variant="outline"
-                href="/products?category=clothing"
-                className="h-13 px-8 text-base rounded-xl"
-              >
-                Browse Collections
-              </ButtonLink>
-            </div>
-
-            <div className="flex items-center gap-8 justify-center lg:justify-start pt-2">
-              <div className="flex -space-x-3">
-                {[1, 2, 3, 4, 5].map((i) => (
-                  <div
+            <div>
+              <div className="flex items-center gap-1">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star
                     key={i}
-                    className="h-10 w-10 rounded-full border-2 border-background bg-muted flex items-center justify-center text-xs font-medium"
-                  >
-                    {String.fromCharCode(64 + i)}
-                  </div>
+                    className="h-3.5 w-3.5 fill-yellow-400 text-yellow-400"
+                  />
                 ))}
               </div>
-              <div>
-                <div className="flex items-center gap-1">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star
-                      key={i}
-                      className="h-3.5 w-3.5 fill-yellow-400 text-yellow-400"
-                    />
-                  ))}
-                </div>
-                <p className="text-sm text-muted-foreground mt-0.5">
-                  Trusted by <span className="font-semibold text-foreground">2,000+</span> customers
-                </p>
-              </div>
+              <p className="text-sm text-white/70 mt-0.5">
+                Trusted by <span className="font-semibold text-white">2,000+</span> customers
+              </p>
             </div>
-          </div>
-
-          {/* Right image */}
-          <div className="relative hidden lg:block">
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-primary/5 rounded-3xl rotate-3 scale-95" />
-              <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
-                <Image
-                  src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800"
-                  alt="Premium shopping experience"
-                  fill
-                  className="object-cover"
-                  priority
-                  sizes="50vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
-              </div>
-              {/* Floating badge */}
-              <div className="absolute -bottom-6 -left-6 bg-card rounded-2xl shadow-xl p-4 border animate-float">
-                <div className="flex items-center gap-3">
-                  <div className="h-12 w-12 rounded-xl bg-green-500/10 flex items-center justify-center">
-                    <TrendingUp className="h-6 w-6 text-green-500" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground">Trending Now</p>
-                    <p className="font-bold">50K+ Sold</p>
-                  </div>
-                </div>
-              </div>
-              {/* Floating badge 2 */}
-              <div className="absolute -top-4 -right-4 bg-card rounded-2xl shadow-xl p-4 border animate-float-delayed">
-                <div className="flex items-center gap-3">
-                  <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                    <Star className="h-6 w-6 text-primary fill-primary" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground">Rating</p>
-                    <p className="font-bold">4.9/5.0</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
@@ -257,7 +247,7 @@ function CategoriesSection() {
 
 function FeaturedProductsSection() {
   const featured = useCatalogStore((s) => s.products).filter(
-    (p) => p.rating >= 4.7
+    (p) => p.rating >= 4.7 && p.originalPrice === undefined
   );
 
   return (
@@ -294,7 +284,7 @@ function FlashSaleSection() {
 
   return (
     <section className="relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-r from-foreground via-foreground to-foreground/90" />
+      <div className="absolute inset-0 bg-gradient-to-r from-background via-background to-background/90" />
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-0 left-1/4 h-64 w-64 rounded-full bg-primary blur-3xl" />
         <div className="absolute bottom-0 right-1/4 h-64 w-64 rounded-full bg-primary blur-3xl" />

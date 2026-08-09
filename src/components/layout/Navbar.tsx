@@ -104,18 +104,6 @@ export function Navbar() {
 
   return (
     <>
-      {/* Announcement bar */}
-      <div className="bg-foreground text-background text-center py-2 px-4 text-xs sm:text-sm font-medium">
-        <span className="hidden sm:inline">
-          Free shipping on orders over $50 &mdash; Use code{" "}
-          <span className="font-bold">PREMIUM25</span> for 25% off
-        </span>
-        <span className="sm:hidden">
-          Free shipping over $50 &mdash; Code:{" "}
-          <span className="font-bold">PREMIUM25</span>
-        </span>
-      </div>
-
       {/* Main navbar */}
       <header
         className={cn(
